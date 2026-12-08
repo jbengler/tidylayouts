@@ -1,5 +1,5 @@
 Package: tidylayouts
-Title: Layout composer for tidyplots
+Title: Tidy Layouts for Scientific Papers
 Version: 0.0.0.9000
 Authors@R: 
     person("Jan Broder", "Engler", , "broder.engler@gmail.com", role = c("aut", "cre", "cph"),
