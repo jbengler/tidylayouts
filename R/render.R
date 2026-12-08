@@ -208,7 +208,8 @@ grid.draw.tidylayout <- function(x, recording = TRUE) {
 #' @param bg Background colour.
 #' @param ... Passed on to [ggplot2::ggsave()].
 #'
-#' @returns The figure size in mm (invisibly).
+#' @returns The input `layout` (invisibly), so the pipe can continue, e.g.
+#'   to save the same figure in several formats.
 #'
 #' @examples
 #' p1 <- dummy(name = "p1", color = "#0072B2")
@@ -216,9 +217,16 @@ grid.draw.tidylayout <- function(x, recording = TRUE) {
 #' file <- tempfile(fileext = ".pdf")
 #' save_layout(new_row(p1, p2), file)
 #'
+#' # save in two formats and keep working with the layout
+#' new_row(p1, p2) |>
+#'   save_layout(tempfile(fileext = ".pdf")) |>
+#'   save_layout(tempfile(fileext = ".png")) |>
+#'   layout_tags("A")
+#'
 #' @export
 save_layout <- function(layout, filename, width = NULL, height = NULL,
                         dpi = 300, bg = "white", ...) {
+  input <- layout
   layout <- as_node(layout)
   layout$opts$width <- width %||% layout$opts$width
   layout$opts$height <- height %||% layout$opts$height
@@ -228,7 +236,7 @@ save_layout <- function(layout, filename, width = NULL, height = NULL,
     filename, plot = layout, width = size[1], height = size[2], units = "mm",
     dpi = dpi, bg = bg, ...
   )
-  invisible(size)
+  invisible(input)
 }
 
 # Evaluate `expr` with a temporary null pdf device (needed to measure text),

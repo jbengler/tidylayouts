@@ -25,7 +25,8 @@
   spare space next to it. `set_size()` sets a fixed panel size in mm for
   tidyplots and plain ggplots.
 * New `tag_group()` lets several plots share one panel tag.
-* New `save_layout()` saves a figure at its exact physical size.
+* New `save_layout()` saves a figure at its exact physical size. It returns
+  the layout invisibly, so the pipe can continue.
 * `layout_tags()` aligns tags at the top of each row and at the left edge of
   each column; `layout_size()` sets the
   figure size in mm.

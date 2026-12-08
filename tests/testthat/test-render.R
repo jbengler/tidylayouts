@@ -34,9 +34,9 @@ test_that("layouts print and save", {
   expect_no_error(print(l))
 
   file <- withr::local_tempfile(fileext = ".png")
-  size <- save_layout(l, file)
+  out <- save_layout(l, file)
   expect_true(file.exists(file))
-  expect_length(size, 2)
+  expect_identical(out, l)
   expect_error(save_layout(tl_row(dummy(), dummy(width = NA)), file), "free panels")
   expect_no_error(save_layout(tl_row(dummy(), dummy(width = NA)), file, width = 120))
 })
@@ -85,7 +85,7 @@ test_that("spacing layouts print and save", {
   l <- tl_row(dummy(), dummy()) |> layout_tags("A") |> layout_title("T") |>
     layout_spacing(inner = 2, outer = 4)
   file <- withr::local_tempfile(fileext = ".png")
-  size <- save_layout(l, file)
+  save_layout(l, file)
   expect_true(file.exists(file))
 })
 
@@ -207,4 +207,23 @@ test_that("stacked plots with different axis labels get aligned tags", {
   plots <- Filter(function(k) inherits(k$children[[1]], "gtable"), kids)
   box_left_a <- grid::convertX(plots[[1]]$vp$x, "mm", valueOnly = TRUE)
   expect_lt(x[["A"]], box_left_a)
+})
+
+test_that("save_layout returns its input invisibly so the pipe can continue", {
+  pdf_file <- withr::local_tempfile(fileext = ".pdf")
+  png_file <- withr::local_tempfile(fileext = ".png")
+  l <- new_row(dummy(), dummy())
+  expect_invisible(save_layout(l, pdf_file))
+  out <- l |>
+    save_layout(pdf_file) |>
+    save_layout(png_file) |>
+    layout_tags("A")
+  expect_true(file.exists(pdf_file) && file.exists(png_file))
+  expect_equal(out$opts$tags$tags, "A")
+  # the saved copy's settings don't leak into the returned layout
+  out <- save_layout(l, png_file, width = 120)
+  expect_null(out$opts$width)
+  # a plain ggplot comes back as the same ggplot
+  p <- dummy()
+  expect_identical(save_layout(p, png_file), p)
 })
