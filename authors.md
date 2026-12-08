@@ -11,11 +11,11 @@
 Source:
 [`DESCRIPTION`](https://github.com/jbengler/tidylayouts/blob/master/DESCRIPTION)
 
-Engler J (2026). *tidylayouts: Layout composer for tidyplots*. R package
-version 0.0.0.9000, <https://github.com/jbengler/tidylayouts>.
+Engler J (2026). *tidylayouts: Tidy Layouts for Scientific Papers*. R
+package version 0.0.0.9000, <https://github.com/jbengler/tidylayouts>.
 
     @Manual{,
-      title = {tidylayouts: Layout composer for tidyplots},
+      title = {tidylayouts: Tidy Layouts for Scientific Papers},
       author = {Jan Broder Engler},
       year = {2026},
       note = {R package version 0.0.0.9000},
