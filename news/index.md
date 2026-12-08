@@ -52,7 +52,8 @@
   lets several plots share one panel tag.
 - New
   [`save_layout()`](https://jbengler.github.io/tidylayouts/reference/save_layout.md)
-  saves a figure at its exact physical size.
+  saves a figure at its exact physical size. It returns the layout
+  invisibly, so the pipe can continue.
 - [`layout_tags()`](https://jbengler.github.io/tidylayouts/reference/layout_size.md)
   aligns tags at the top of each row and at the left edge of each
   column;

@@ -49,7 +49,8 @@ save_layout(
 
 ## Value
 
-The figure size in mm (invisibly).
+The input `layout` (invisibly), so the pipe can continue, e.g. to save
+the same figure in several formats.
 
 ## Examples
 
@@ -58,4 +59,11 @@ p1 <- dummy(name = "p1", color = "#0072B2")
 p2 <- dummy(name = "p2", color = "#D55E00")
 file <- tempfile(fileext = ".pdf")
 save_layout(new_row(p1, p2), file)
+
+# save in two formats and keep working with the layout
+new_row(p1, p2) |>
+  save_layout(tempfile(fileext = ".pdf")) |>
+  save_layout(tempfile(fileext = ".png")) |>
+  layout_tags("A")
+
 ```
