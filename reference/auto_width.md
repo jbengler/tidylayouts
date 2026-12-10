@@ -20,7 +20,9 @@ set_size(..., width = NULL, height = NULL)
 
 - ...:
 
-  ggplots, layouts, or lists of them.
+  ggplots, layouts, other objects with a
+  [`resize_panels()`](https://jbengler.github.io/tidylayouts/reference/resize_panels.md)
+  method, or lists of them.
 
 - x, y:
 
@@ -60,8 +62,10 @@ equally. These functions work for tidyplots and plain ggplots. Layouts
 are modified recursively, i.e. all plots inside them are changed. Other
 objects in a layout (see
 [`as_layout_gtable()`](https://jbengler.github.io/tidylayouts/reference/as_layout_gtable.md))
-keep the size they render at: `auto_margins()` works for them, the
-others leave them unchanged.
+are resized if their package provides a
+[`resize_panels()`](https://jbengler.github.io/tidylayouts/reference/resize_panels.md)
+method; otherwise they keep the size they render at, and only
+`auto_margins()` works for them.
 
 ## Examples
 

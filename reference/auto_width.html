@@ -58,7 +58,8 @@ a plot uses that space:</p>
 
 
 <dl><dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>ggplots, layouts, or lists of them.</p></dd>
+<dd><p>ggplots, layouts, other objects with a <code><a href="resize_panels.html">resize_panels()</a></code>
+method, or lists of them.</p></dd>
 
 
 <dt id="arg-x-y">x, y<a class="anchor" aria-label="anchor" href="#arg-x-y"></a></dt>
@@ -94,8 +95,9 @@ its x axis no longer lines up with its neighbours'.</p></li>
 </ul><p>If several plots in a row or column take spare space, they share it
 equally. These functions work for tidyplots and plain ggplots. Layouts are
 modified recursively, i.e. all plots inside them are changed. Other
-objects in a layout (see <code><a href="as_layout_gtable.html">as_layout_gtable()</a></code>) keep the size they render
-at: <code>auto_margins()</code> works for them, the others leave them unchanged.</p>
+objects in a layout (see <code><a href="as_layout_gtable.html">as_layout_gtable()</a></code>) are resized if their
+package provides a <code><a href="resize_panels.html">resize_panels()</a></code> method; otherwise they keep the size
+they render at, and only <code>auto_margins()</code> works for them.</p>
     </div>
 
     <div class="section level2">

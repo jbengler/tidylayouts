@@ -1,4 +1,4 @@
-# tidylayouts: Layout composer for tidyplots
+# tidylayouts: Tidy Layouts for Scientific Papers
 
 The goal of 'tidylayouts' is to streamline the creation of multiplot
 layouts for scientific papers. It allows to gradually expand and adjust

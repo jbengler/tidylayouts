@@ -423,8 +423,10 @@ Adjust layout properties.
 
 ## Extending
 
-Place objects from other packages in a layout.
+Place and resize objects from other packages in a layout.
 
 - [`as_layout_gtable()`](https://jbengler.github.io/tidylayouts/reference/as_layout_gtable.md)
   : Render an object to a gtable for a layout
+- [`resize_panels()`](https://jbengler.github.io/tidylayouts/reference/resize_panels.md)
+  : Change the panel size of an object in a layout
 
