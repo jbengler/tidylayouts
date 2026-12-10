@@ -35,6 +35,7 @@ reference:
   - dummy
 - title: Extending
   desc: >
-    Place objects from other packages in a layout.
+    Place and resize objects from other packages in a layout.
 - contents:
   - as_layout_gtable
+  - resize_panels

@@ -20,10 +20,12 @@
 #' If several plots in a row or column take spare space, they share it
 #' equally. These functions work for tidyplots and plain ggplots. Layouts are
 #' modified recursively, i.e. all plots inside them are changed. Other
-#' objects in a layout (see [as_layout_gtable()]) keep the size they render
-#' at: `auto_margins()` works for them, the others leave them unchanged.
+#' objects in a layout (see [as_layout_gtable()]) are resized if their
+#' package provides a [resize_panels()] method; otherwise they keep the size
+#' they render at, and only `auto_margins()` works for them.
 #'
-#' @param ... ggplots, layouts, or lists of them.
+#' @param ... ggplots, layouts, other objects with a [resize_panels()]
+#'   method, or lists of them.
 #' @param x,y Center horizontally / vertically.
 #' @param width,height Panel width and height in mm. `NULL` leaves a
 #'   dimension unchanged.
@@ -118,21 +120,42 @@ place_in_space <- function(items, axis, mode) {
 resize <- function(x, width, height) {
   if (is_ggplot(x)) return(set_plot_size(x, width, height))
   if (is_tidylayout(x)) {
-    # Only ggplots can be resized; other objects (see `as_layout_gtable()`)
-    # keep the size they render at.
-    return(map_leaves(x, function(leaf) {
-      if (leaf$type == "plot" && !is.null(leaf$plot)) {
+    # Other objects (see `as_layout_gtable()`) are resized by their
+    # `resize_panels()` method; without one they keep their size.
+    fixed <- character()
+    out <- map_leaves(x, function(leaf) {
+      if (leaf$type != "plot") return(leaf)
+      if (!is.null(leaf$plot)) {
         leaf$plot <- set_plot_size(leaf$plot, width, height)
         leaf$gtable <- NULL
+      } else if (has_resize_panels(leaf$object)) {
+        leaf$object <- resize_panels(leaf$object, width = width, height = height)
+        leaf$gtable <- NULL
+      } else {
+        fixed <<- c(fixed, class(leaf$object)[1])
       }
       leaf
-    }))
+    })
+    if (length(fixed)) {
+      message(
+        "Can't change the panel size of ",
+        paste0("<", unique(fixed), ">", collapse = ", "),
+        " objects; they keep their size."
+      )
+    }
+    return(out)
   }
   if (is.list(x) && !is.object(x)) {
     return(lapply(x, resize, width = width, height = height))
   }
+  if (has_resize_panels(x)) {
+    return(resize_panels(x, width = width, height = height))
+  }
   stop(
     "Can't change the size of an object of class <", class(x)[1], ">.",
+    if (has_layout_gtable(x)) {
+      " Its package can add a `resize_panels()` method, see `?resize_panels`."
+    },
     call. = FALSE
   )
 }

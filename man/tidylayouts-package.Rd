@@ -4,7 +4,7 @@
 \name{tidylayouts-package}
 \alias{tidylayouts}
 \alias{tidylayouts-package}
-\title{tidylayouts: Layout composer for tidyplots}
+\title{tidylayouts: Tidy Layouts for Scientific Papers}
 \description{
 The goal of 'tidylayouts' is to streamline the creation of multiplot layouts for scientific papers. It allows to gradually expand and adjust layouts using a consistent and intuitive syntax.
 }

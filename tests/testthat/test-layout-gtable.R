@@ -84,10 +84,12 @@ test_that("objects are tagged, can share a tag and be centered", {
 
   centered <- auto_margins(fake_box(), y = FALSE)
   expect_true(centered$center$x)
-  # resizing leaves such objects alone, but works on the ggplots around them
-  layout <- auto_width(new_row(dummy(), fake_box()))
+  # without a resize_panels() method, resizing leaves such objects alone (and
+  # says so), but works on the ggplots around them
+  expect_message(layout <- auto_width(new_row(dummy(), fake_box())),
+                 "<fake_box> objects; they keep their size")
   expect_null(tidylayouts:::layout_leaves(layout)[[2]]$plot)
-  expect_error(auto_width(fake_box()), "<fake_box>")
+  expect_error(auto_width(fake_box()), "<fake_box>.*resize_panels")
 })
 
 test_that("layouts with such objects draw and save", {
@@ -108,4 +110,86 @@ test_that("layouts with such objects draw and save", {
   }
   names <- unlist(lapply(kids, grob_names))
   expect_equal(sum(names == "box_panel"), 2)
+})
+
+# A box whose panel size can change: `w` / `h` in mm, NA = free.
+local_resizable_box <- function(env = parent.frame()) {
+  local_box_method(env)
+  registerS3method(
+    "as_layout_gtable", "resizable_box",
+    function(x, ...) {
+      size <- function(v) if (is.na(v)) grid::unit(1, "null") else grid::unit(v, "mm")
+      gt <- gtable::gtable(
+        widths = grid::unit.c(grid::unit(x$lead, "mm"), size(x$w), grid::unit(x$trail, "mm")),
+        heights = grid::unit.c(grid::unit(x$lead, "mm"), size(x$h), grid::unit(x$trail, "mm"))
+      )
+      gtable::gtable_add_grob(gt, grid::rectGrob(), t = 2, l = 2, name = "panel")
+    },
+    envir = asNamespace("tidylayouts")
+  )
+  registerS3method(
+    "resize_panels", "resizable_box",
+    function(x, width = NULL, height = NULL, ...) {
+      if (!is.null(width)) x$w <- width
+      if (!is.null(height)) x$h <- height
+      x
+    },
+    envir = asNamespace("tidylayouts")
+  )
+}
+
+resizable_box <- function(w = 40, h = 30, lead = 12, trail = 6) {
+  structure(list(w = w, h = h, lead = lead, trail = trail),
+            class = "resizable_box")
+}
+
+test_that("objects with a resize_panels() method can be resized directly", {
+  local_resizable_box()
+  out <- set_size(resizable_box(), width = 25)
+  expect_s3_class(out, "resizable_box")
+  expect_equal(c(out$w, out$h), c(25, 30))
+
+  stretched <- auto_width(resizable_box())
+  leaf <- tidylayouts:::layout_leaves(stretched)[[1]]
+  expect_true(is.na(leaf$object$w))
+  expect_false(isTRUE(leaf$center$x))
+
+  expect_error(resize_panels(fake_box(), width = 10), "<fake_box>")
+})
+
+test_that("objects with a resize_panels() method are resized inside layouts", {
+  local_resizable_box()
+  layout <- new_row(dummy(), resizable_box())
+  # measured once, so the cached gtable must be dropped when resizing
+  built <- tidylayouts:::with_null_device(tidylayouts:::build_gtables(layout))
+  expect_false(is.null(tidylayouts:::layout_leaves(built)[[2]]$gtable))
+
+  resized <- set_size(built, height = 50)
+  leaf <- tidylayouts:::layout_leaves(resized)[[2]]
+  expect_equal(leaf$object$h, 50)
+  expect_null(leaf$gtable)
+  res <- solve_real(resized)
+  expect_equal(res$sol$placement[[names(res$leaves)[2]]]$y$span, 50)
+})
+
+test_that("a free object panel takes the space of its neighbours", {
+  local_resizable_box()
+  p <- fix(dummy(), width = 30, height = 25)
+  res <- solve_real(new_row(p, p) |> new_row(auto_width(resizable_box())))
+  ids <- names(res$leaves)
+  pl <- res$sol$placement
+  right_edge <- function(id) pl[[id]]$x$start + pl[[id]]$x$span
+  # the box's panel ends where the second plot's panel ends
+  expect_equal(right_edge(ids[3]), right_edge(ids[2]), tolerance = 1e-6)
+  expect_gt(pl[[ids[3]]]$x$span, 40)
+})
+
+test_that("resizing a layout resizes only objects that can be resized", {
+  local_resizable_box()
+  layout <- new_row(fake_box(), resizable_box())
+  expect_message(out <- set_size(layout, width = 20), "<fake_box>")
+  leaves <- tidylayouts:::layout_leaves(out)
+  expect_equal(leaves[[1]]$object$w, 40)
+  expect_equal(leaves[[2]]$object$w, 20)
+  expect_no_message(set_size(new_row(resizable_box()), width = 20))
 })

@@ -16,7 +16,8 @@ auto_margins(..., x = TRUE, y = TRUE)
 set_size(..., width = NULL, height = NULL)
 }
 \arguments{
-\item{...}{ggplots, layouts, or lists of them.}
+\item{...}{ggplots, layouts, other objects with a \code{\link[=resize_panels]{resize_panels()}}
+method, or lists of them.}
 
 \item{x, y}{Center horizontally / vertically.}
 
@@ -52,8 +53,9 @@ its x axis no longer lines up with its neighbours'.
 If several plots in a row or column take spare space, they share it
 equally. These functions work for tidyplots and plain ggplots. Layouts are
 modified recursively, i.e. all plots inside them are changed. Other
-objects in a layout (see \code{\link[=as_layout_gtable]{as_layout_gtable()}}) keep the size they render
-at: \code{auto_margins()} works for them, the others leave them unchanged.
+objects in a layout (see \code{\link[=as_layout_gtable]{as_layout_gtable()}}) are resized if their
+package provides a \code{\link[=resize_panels]{resize_panels()}} method; otherwise they keep the size
+they render at, and only \code{auto_margins()} works for them.
 }
 \examples{
 p1 <- dummy(name = "p1", color = "#0072B2")
