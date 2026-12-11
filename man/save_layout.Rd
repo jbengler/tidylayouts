@@ -28,8 +28,9 @@ save_layout(
 \item{...}{Passed on to \code{\link[ggplot2:ggsave]{ggplot2::ggsave()}}.}
 }
 \value{
-The input \code{layout} (invisibly), so the pipe can continue, e.g.
-to save the same figure in several formats.
+The input \code{layout}, visibly, so a pipe that ends in
+\code{save_layout()} also draws the figure, and the pipe can continue, e.g. to
+save the same figure in several formats.
 }
 \description{
 Saves a layout at its exact physical size. If all panels have a fixed

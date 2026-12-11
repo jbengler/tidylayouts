@@ -208,8 +208,9 @@ grid.draw.tidylayout <- function(x, recording = TRUE) {
 #' @param bg Background colour.
 #' @param ... Passed on to [ggplot2::ggsave()].
 #'
-#' @returns The input `layout` (invisibly), so the pipe can continue, e.g.
-#'   to save the same figure in several formats.
+#' @returns The input `layout`, visibly, so a pipe that ends in
+#'   `save_layout()` also draws the figure, and the pipe can continue, e.g. to
+#'   save the same figure in several formats.
 #'
 #' @examples
 #' p1 <- dummy(name = "p1", color = "#0072B2")
@@ -236,7 +237,7 @@ save_layout <- function(layout, filename, width = NULL, height = NULL,
     filename, plot = layout, width = size[1], height = size[2], units = "mm",
     dpi = dpi, bg = bg, ...
   )
-  invisible(input)
+  input
 }
 
 # Evaluate `expr` with a temporary null pdf device (needed to measure text),

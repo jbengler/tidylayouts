@@ -209,11 +209,11 @@ test_that("stacked plots with different axis labels get aligned tags", {
   expect_lt(x[["A"]], box_left_a)
 })
 
-test_that("save_layout returns its input invisibly so the pipe can continue", {
+test_that("save_layout returns its input visibly, so the pipe draws it and can continue", {
   pdf_file <- withr::local_tempfile(fileext = ".pdf")
   png_file <- withr::local_tempfile(fileext = ".png")
   l <- new_row(dummy(), dummy())
-  expect_invisible(save_layout(l, pdf_file))
+  expect_visible(save_layout(l, pdf_file))
   out <- l |>
     save_layout(pdf_file) |>
     save_layout(png_file) |>
