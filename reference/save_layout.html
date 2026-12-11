@@ -85,8 +85,9 @@ free, set the size with <code>width</code>/<code>height</code> or <code><a href=
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>The input <code>layout</code> (invisibly), so the pipe can continue, e.g.
-to save the same figure in several formats.</p>
+    <p>The input <code>layout</code>, visibly, so a pipe that ends in
+<code>save_layout()</code> also draws the figure, and the pipe can continue, e.g. to
+save the same figure in several formats.</p>
     </div>
 
     <div class="section level2">
@@ -95,13 +96,14 @@ to save the same figure in several formats.</p>
 <span class="r-in"><span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="dummy.html">dummy</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"p2"</span>, color <span class="op">=</span> <span class="st">"#D55E00"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".pdf"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">save_layout</span><span class="op">(</span><span class="fu"><a href="new_row.html">new_row</a></span><span class="op">(</span><span class="va">p1</span>, <span class="va">p2</span><span class="op">)</span>, <span class="va">file</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="save_layout-1.png" alt="" width="1458" height="901"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># save in two formats and keep working with the layout</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="new_row.html">new_row</a></span><span class="op">(</span><span class="va">p1</span>, <span class="va">p2</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">save_layout</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".pdf"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">save_layout</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".png"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="layout_size.html">layout_tags</a></span><span class="op">(</span><span class="st">"A"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="save_layout-1.png" alt="" width="1458" height="901"></span>
+<span class="r-plt img"><img src="save_layout-2.png" alt="" width="1458" height="901"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

@@ -53,7 +53,8 @@
 - New
   [`save_layout()`](https://jbengler.github.io/tidylayouts/reference/save_layout.md)
   saves a figure at its exact physical size. It returns the layout
-  invisibly, so the pipe can continue.
+  visibly, so a pipe that ends in it also draws the figure, and the pipe
+  can continue.
 - [`layout_tags()`](https://jbengler.github.io/tidylayouts/reference/layout_size.md)
   aligns tags at the top of each row and at the left edge of each
   column;
