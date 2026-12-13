@@ -24,6 +24,20 @@ test_that("free ggplot panels and facets get the assigned span", {
   expect_equal(sum(widths[leaf$dims$x$from:leaf$dims$x$to]), pl$x$span)
 })
 
+test_that("free panels share the span by their null weights", {
+  d <- data.frame(x = 1:13, y = 1, g = rep(c("a", "b"), c(3, 10)))
+  f <- ggplot2::ggplot(d, ggplot2::aes(x, y)) +
+    ggplot2::geom_tile() +
+    ggplot2::facet_grid(cols = ggplot2::vars(g), scales = "free_x", space = "free_x")
+  res <- solve_real(tl_column(f), available = c(150, 80))
+  leaf <- res$leaves$leaf1
+  dims <- leaf$dims$x
+  widths <- tidylayouts:::resolve_tracks(dims, res$sol$placement$leaf1$x$span)
+  nulls <- as.numeric(leaf$gtable$widths[dims$panel])
+  expect_equal(widths[dims$panel] / sum(widths[dims$panel]), nulls / sum(nulls))
+  expect_equal(sum(widths[dims$from:dims$to]), res$sol$placement$leaf1$x$span)
+})
+
 test_that("layouts print and save", {
   l <- tl_row(dummy(), dummy()) |>
     below(dummy(width = NA)) |>

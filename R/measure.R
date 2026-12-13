@@ -96,6 +96,7 @@ measure_tracks <- function(sizes, first, last, convert, zero_margin = FALSE) {
   list(
     mm = mm,
     panel = panel,
+    weights = null_weights(sizes[panel]),
     from = from,
     to = to,
     meas = list(
@@ -111,12 +112,27 @@ has_null <- function(u) {
   any(grepl("null", unlist(grid::unitType(u, recurse = TRUE)), fixed = TRUE))
 }
 
+# Relative weights of panel tracks: the amount of a plain `null` unit (e.g.
+# `3null`, as `facet_grid(space = "free")` makes), 1 for any other track.
+null_weights <- function(sizes) {
+  vapply(seq_along(sizes), function(i) {
+    u <- sizes[i]
+    if (identical(unname(unlist(grid::unitType(u, recurse = TRUE))), "null")) {
+      w <- as.numeric(u)
+      if (is.finite(w) && w > 0) return(w)
+    }
+    1
+  }, numeric(1))
+}
+
 # Track sizes (mm) of a leaf gtable for an assigned panel span. Free panels
-# share the space left after the absolute parts of the span.
+# share the space left after the absolute parts of the span, in proportion
+# to their null units, as grid would share it.
 resolve_tracks <- function(dims, span) {
   mm <- dims$mm
   if (dims$meas$flex) {
-    mm[dims$panel] <- max(span - dims$meas$span, 0) / length(dims$panel)
+    w <- dims$weights %||% rep(1, length(dims$panel))
+    mm[dims$panel] <- max(span - dims$meas$span, 0) * w / sum(w)
   }
   mm
 }
